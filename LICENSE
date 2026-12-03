@@ -1,0 +1,40 @@
+PROPRIETARY LICENSE — ALL RIGHTS RESERVED
+
+Copyright (c) 2026 Ayush Abhijeet Budake. All Rights Reserved.
+
+1. Scope of License
+This proprietary license governs the original software source code, application
+architecture, user interface design, scripts, documentation, and original
+project materials authored for SaathiShield AI in this repository
+("Original Materials").
+
+2. Reservation of Rights
+All rights, title, and interest in and to the Original Materials are retained
+exclusively by the copyright holder, Ayush Abhijeet Budake.
+
+No permission or license is granted to copy, reuse, modify, merge, publish,
+distribute, sublicense, or sell any part of the Original Materials, in whole
+or in part, without prior written authorization from the copyright holder.
+
+Repository visibility on GitHub or submission for academic/competition
+evaluation does not grant a public, open-source, or commercial license to
+use or redistribute the Original Materials.
+
+3. Exclusions (Third-Party Materials & Public Advisories)
+This proprietary license applies solely to the Original Materials and does NOT
+apply to any third-party libraries, frameworks, packages, datasets, models,
+fonts, icons, or other external assets included or referenced by this project
+that are governed by their own respective licenses (including, without limitation,
+dependencies declared in frontend/package.json and backend/requirements.txt).
+
+Public-service cyber-safety advisories, helpline numbers (such as 1930), and
+regulatory directives from Indian public authorities (such as RBI, NPCI, I4C/MHA,
+DoT Sanchar Saathi, CERT-In, and TRAI) referenced for educational context remain
+the property of their respective issuing authorities.
+
+4. Disclaimer of Warranty
+THE ORIGINAL MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. IN NO
+EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+LIABILITY ARISING FROM OR IN CONNECTION WITH THE MATERIALS.

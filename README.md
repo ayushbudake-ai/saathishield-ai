@@ -202,6 +202,7 @@ saathishield-ai/
 │   └── BLOCKERS.md                     # External user account actions registry
 ├── .env.example
 ├── .gitignore
+├── LICENSE                             # Proprietary All Rights Reserved license
 ├── PROJECT_PLAN.md
 └── README.md
 ```
@@ -236,8 +237,11 @@ python scripts/validate_dataset.py
 # 2. Run independent held-out benchmark evaluation
 python scripts/evaluate_dataset.py
 
-# 3. Run comprehensive 8-suite automated QA audit
+# 3. Run comprehensive 9-suite automated QA audit
 python scripts/test_suite.py
+
+# 4. Run 36-point chatbot intelligence & safety suite
+python scripts/test_chatbot_intelligence.py
 ```
 
 ---
@@ -253,5 +257,12 @@ python scripts/test_suite.py
 
 ---
 
-## 10. Legal Notice & Disclaimer
+## 10. License, Copyright & Legal Disclaimer
+
+### License & Copyright
+© 2026 Ayush Abhijeet Budake. All Rights Reserved. No permission to reuse, modify or distribute this project's original materials is granted without prior written authorization.
+
+See the [LICENSE](LICENSE) file for complete terms and exclusions regarding third-party libraries, datasets, models, and external assets.
+
+### Legal Notice
 *SaathiShield AI is an educational technology demonstration developed for academic competition purposes. It is NOT affiliated with the Reserve Bank of India, State Police departments, Ministry of Home Affairs, or commercial banks. It does not guarantee monetary recovery or transaction reversal. In the event of active financial loss, citizens should dial **1930** or visit **`https://cybercrime.gov.in`** immediately.*

@@ -75,47 +75,48 @@
 - [x] Configure `.env.example` and `.gitignore`.
 - [x] Audit external blockers (`docs/BLOCKERS.md`) and finalize competition checklist (`docs/COMPETITION_REQUIREMENTS.md`).
 
-### Phase 9: Chatbot Intelligence Overhaul & Hybrid Architecture (INITIAL HISTORICAL MILESTONE)
-> **Historical Progression Note**: Phase 9 documents the initial proof-of-concept rollout of the decoupled FastAPI microservice. The initial baseline configurations introduced during this milestone have been superseded and hardened in Phases 10, 11, and 12:
-> 1. **Emergency Triage (Historical: "Golden-Hours Escalation")**: Prototyped as "golden-hours escalation"; finalized into immediate 1930 / cybercrime.gov.in emergency triage with explicit clarification that reporting alerts inter-bank intermediaries but does not guarantee recovery or automatic fund-freezing.
-> 2. **Client Timeout (Historical: 6-Second Timeout)**: Prototyped with a 6-second timeout; upgraded in Phase 10 to a configurable 15-second timeout with granular HTTP error handling (400, 429, 500) and retry states without message duplication.
-> 3. **Chatbot Test Suite (Historical: 25/25 Tests)**: Prototyped with an initial 25/25 baseline test suite; expanded in Phases 10–12 to the comprehensive 36/36 intelligence, safety, and multilingual test suite.
+### Phase 9: Chatbot Intelligence Overhaul & Hybrid Architecture (HISTORICAL PROTOTYPE MILESTONE — SUPERSEDED BY PHASES 10–12)
+> **Historical Notice**: Phase 9 records the initial prototype rollout of the decoupled FastAPI microservice. The prototype baselines below are **historical and no longer reflect the active codebase**, having been superseded and hardened in Phases 10–12:
+> - **[HISTORICAL — SUPERSEDED] "Golden Hours" escalation wording**: Replaced in Phases 10–11 by current emergency reporting guidance: report financial cyber fraud immediately through **1930** or **`https://cybercrime.gov.in`**. Prompt reporting may help authorities and banks take action, **but fund freezing and recovery are not guaranteed**.
+> - **[HISTORICAL — SUPERSEDED] 6-second request timeout**: Replaced in Phase 10 by the current configurable **15-second timeout** (`timeoutMs = 15000` in `frontend/src/utils/engine.ts` and `REQUEST_TIMEOUT_SECONDS = 15.0` in `backend/core/config.py`) with granular HTTP error handling (`400`, `429`, `500`, network disconnect, timeout) and retry handling without message duplication.
+> - **[HISTORICAL — SUPERSEDED] 25/25 baseline chatbot tests**: Expanded in Phase 10 to the current **`scripts/test_chatbot_intelligence.py` evaluation suite (36 / 36 tests passed — 100.0%** in `retrieval_only` and `emergency` modes via FastAPI `TestClient`; live external LLM provider responses require valid API keys).
 
 - [x] Initial decoupled Python FastAPI microservice architecture (`backend/`):
   - In-memory knowledge retriever loading 460 dataset pairs and official regulatory citations.
   - Heuristic language detector (Hindi Devanagari, Hinglish Roman, English).
   - 12-category bidirectional intent detector with multi-turn context retention.
-  - High-priority emergency triage layer (historical: prototype golden-hours escalation; current: immediate 1930 & cybercrime.gov.in reporting without recovery promises).
-  - Configurable server-side AI provider integration (Gemini / OpenAI / Grounded local fallback).
-  - Real-time PII & credential scrubbing sanitizer (zero credential storage or leaks).
-- [x] Initial frontend assistant engine & UI integration (`frontend/src/utils/engine.ts`, `AssistantView.tsx`):
-  - Async API integration (historical: 6-second prototype timeout; current: hardened 15s configurable timeout with granular HTTP error taxonomy).
-  - Response mode attribution badges (subsequently refined to Live AI, Emergency Triage, Limited Knowledge Mode, and Offline Fallback).
-  - Actionable guidance checklists and clickable suggested follow-up chips.
+  - Emergency triage fast-path handler (`backend/services/emergency_handler.py`) — *Historical note: early prototype used Golden Hours escalation framing; current implementation directs immediate **1930** and **`cybercrime.gov.in`** reporting with explicit non-guarantee disclaimers.*
+  - Configurable server-side AI provider integration (`gemini` / `openai` / grounded `retrieval_only` fallback).
+  - Real-time PII & credential scrubbing sanitizer (`backend/core/security.py`).
+- [x] Initial frontend assistant engine & UI integration (`frontend/src/utils/engine.ts`, `frontend/src/views/AssistantView.tsx`):
+  - Async `/api/chat` client integration — *Historical note: prototyped at 6 seconds; current production implementation uses a **15-second timeout** (`15000` ms) with granular error taxonomy.*
+  - Response mode attribution badges (refined in Phases 10–12 to `Live AI Model`, `EMERGENCY TRIAGE`, `Limited Knowledge (RAG)`, and `Offline Knowledge Mode`).
+  - Actionable guidance steps and clickable suggested follow-up chips.
   - Dynamic retry states without message duplication.
-- [x] Baseline chatbot intelligence test suite (`scripts/test_chatbot_intelligence.py`):
-  - Baseline test evaluation (historical: 25/25 prototype test cases; current: expanded 36/36 test suite with 100% pass rate).
+- [x] Initial chatbot evaluation script (`scripts/test_chatbot_intelligence.py`):
+  - *Historical note: initial prototype checked 25/25 cases; current verified evaluation suite runs **36 / 36 cases (100.0% pass rate)** across direct scam queries, open-ended questions, multi-turn history, emergency triage, multilingual inputs, and safety guardrails.*
 - [x] Initial documentation authored (`README.md`, `docs/TEST_REPORT.md`, `docs/PROGRESS_LOG.md`, `docs/DEPLOYMENT.md`).
 
 ### Phase 10: Open-Ended Chatbot Intelligence & Consistency Audit (HARDENED)
 - [x] Full Git tracking audit: confirmed all 14 backend files tracked and committed on `main`.
-- [x] Eliminated keyword fallback responses; implemented transparent Limited Knowledge Mode and error taxonomy (400, 429, 500, network disconnect, timeout).
-- [x] Upgraded retrieval with TF-IDF and n-gram similarity scoring and minimum relevance threshold filtering (0.12).
-- [x] Extended timeout to configurable 15s with dedicated retry handler preventing message duplication.
-- [x] Multi-turn Gemini conversation support with proper alternating user/model history turns and prompt isolation.
-- [x] Audited safety claims: removed claims that fund recovery or freezing is guaranteed; enforced immediate 1930 / cybercrime.gov.in escalation.
+- [x] Eliminated misleading hardcoded keyword fallback responses; implemented transparent `Limited Knowledge (RAG)` mode (`retrieval_only`) and error taxonomy (`400`, `429`, `500`, network disconnect, timeout).
+- [x] Upgraded retrieval with TF-IDF and n-gram similarity scoring and minimum relevance threshold filtering (`0.12`).
+- [x] Upgraded client request timeout to configurable **15 seconds** (`15000` ms in `frontend/src/utils/engine.ts`; `REQUEST_TIMEOUT_SECONDS = 15.0` in `backend/core/config.py`) with retry handler preventing message duplication.
+- [x] Multi-turn Gemini conversation support with alternating user/model history turns and prompt isolation.
+- [x] Audited emergency safety claims: removed claims that fund recovery or freezing is guaranteed; enforced immediate **1930** / **`cybercrime.gov.in`** reporting guidance.
 - [x] Cleaned all local `file:///` URLs across repository documentation into relative links.
-- [x] Expanded automated evaluation suite `scripts/test_chatbot_intelligence.py` to 36 test cases (100.0% pass rate).
+- [x] Expanded automated chatbot evaluation suite `scripts/test_chatbot_intelligence.py` to **36 / 36 test cases passed (100.0%)** in offline `TestClient` evaluation (`retrieval_only` + `emergency` modes).
 
 ### Phase 11: Final Repository Hardening & CORS Security (HARDENED)
-- [x] CORS hardening: Eliminated wildcard `*` from production allowed origins, enforced explicit local and deployment origins (`localhost:5173`, `127.0.0.1:5173`, Vercel, Netlify), and restricted `allow_credentials` to explicit non-wildcard configurations.
-- [x] Grounding relevance scoring: Replaced arbitrary fixed confidence values (0.95, 0.90, 0.99) with genuine TF-IDF cosine relevance scores grounded in verified knowledge evidence.
-- [x] Emergency safety terminology: Audited and removed all wording implying a guaranteed 2–3-hour recovery or freezing window across views, handlers, and prompt templates, reinforcing immediate 1930 and cybercrime.gov.in reporting.
-- [x] Synchronized test counts and architectural documentation across README and test reports.
+- [x] CORS hardening: Eliminated wildcard `*` from production allowed origins, enforced explicit local and deployment origins (`localhost:5173`, `127.0.0.1:5173`, `localhost:4173`, `127.0.0.1:4173`, `localhost:3000`, `127.0.0.1:3000`, Vercel, Netlify), and enabled `allow_credentials` strictly with explicit origins.
+- [x] Grounding relevance scoring: Replaced arbitrary fixed confidence values (`0.95`, `0.90`, `0.99`) with TF-IDF cosine similarity scores grounded in verified knowledge evidence.
+- [x] Emergency safety terminology: Removed all wording implying a guaranteed 2–3-hour recovery or freezing window across views, handlers, datasets, and prompt templates, reinforcing immediate **1930** and **`cybercrime.gov.in`** reporting without promising recovery.
+- [x] Synchronized test counts (`9 / 9` QA verification areas in `docs/TEST_REPORT.md`; `36 / 36` chatbot checks in `scripts/test_chatbot_intelligence.py`) and architectural documentation across `README.md` and reports.
 
-### Phase 12: Retrieval Relevance Metric Standardization & Final Git Integrity (FINAL STATUS)
-- [x] Strict CORS origin sanitization: Filtered out `*` even from environment variable inputs, ensuring strict origin whitelisting with allowed credentials.
-- [x] Standardized metric naming: Formally renamed confidence to `retrieval_relevance` in backend models and responses, reflecting cosine similarity against verified knowledge rather than probability of answer correctness; updated frontend TypeScript interfaces and added `🎯 Relevance: X%` badge in `AssistantView.tsx`.
-- [x] Purged all remaining references to "Golden Rules" or guaranteed recovery from learning modules (`The Fundamental Rule of UPI PIN`), source registers, and UI strings.
-- [x] Verified Git integrity: Confirmed `backend/` directory tree is tracked and visible directly in GitHub tree (`git ls-tree -r HEAD backend/`).
-- [x] Executed full verification pipeline: 36/36 chatbot intelligence tests, dataset validation, automated QA suite, and Vite production build.
+### Phase 12: Retrieval Relevance Metric Standardization, Licensing & Final Git Integrity (FINAL STATUS)
+- [x] Strict CORS origin sanitization: Filtered out `*` even from `ALLOWED_ORIGINS` environment variable inputs (`backend/core/config.py`).
+- [x] Standardized metric naming: Formally named primary metric `retrieval_relevance` in `backend/main.py` and `backend/services/chat_orchestrator.py` (with backwards-compatible `confidence` field), reflecting cosine similarity against verified knowledge rather than probability of answer correctness; updated `frontend/src/types.ts`, `frontend/src/utils/engine.ts`, and `AssistantView.tsx`.
+- [x] Purged all remaining references to "Golden Rules" or guaranteed recovery from learning modules, source registers, datasets, and UI strings.
+- [x] Added root proprietary All Rights Reserved `LICENSE` (Copyright © 2026 Ayush Abhijeet Budake, excluding third-party libraries, datasets, models, and external assets) and copyright notice in `README.md`.
+- [x] Verified Git integrity: Confirmed `backend/` directory tree (14 files) is tracked (`git ls-tree -r HEAD backend/`) and visible on GitHub `main`.
+- [x] Executed verification pipeline: `scripts/test_chatbot_intelligence.py` (`36 / 36` passed), `scripts/validate_dataset.py` (`460 / 460` valid), `scripts/test_suite.py` (`9 / 9` QA checks passed), and `npm --prefix frontend run build` (`tsc -b && vite build`, 0 errors).
